@@ -42,7 +42,6 @@ img {
   pointer-events: none;
   filter: blur(90px);
   z-index: 0;
-  will-change: transform;
 }
 
 .blob-one {
@@ -50,8 +49,8 @@ img {
   left: -6rem;
   width: 22rem;
   height: 22rem;
-  background: radial-gradient(circle, rgba(244, 208, 168, 0.35), rgba(232, 168, 124, 0.08) 70%);
-  animation: blobDrift 18s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(244, 208, 168, 0.32), rgba(232, 168, 124, 0.08) 70%);
+  animation: blobDrift 28s ease-in-out infinite;
 }
 
 .blob-two {
@@ -59,26 +58,17 @@ img {
   right: -4rem;
   width: 24rem;
   height: 24rem;
-  background: radial-gradient(circle, rgba(212, 137, 90, 0.28), rgba(180, 83, 9, 0.08) 70%);
-  animation: blobDrift 22s ease-in-out infinite reverse;
-}
-
-.blob-three {
-  top: 42%;
-  left: 55%;
-  width: 16rem;
-  height: 16rem;
-  background: radial-gradient(circle, rgba(255, 186, 120, 0.18), transparent 70%);
-  animation: blobDrift 16s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(212, 137, 90, 0.22), rgba(180, 83, 9, 0.08) 70%);
+  animation: blobDrift 34s ease-in-out infinite reverse;
 }
 
 @keyframes blobDrift {
   0%,
   100% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0);
   }
   50% {
-    transform: translate(24px, -20px) scale(1.08);
+    transform: translate(16px, -12px);
   }
 }
 
@@ -97,10 +87,22 @@ img {
   border-radius: 999px;
   background: linear-gradient(90deg, #f8e1c4, #e8a87c, #b86a3a);
   box-shadow: 0 6px 16px rgba(232, 168, 124, 0.45);
+  animation: glowPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .card-3d {
   position: relative;
+  overflow: hidden;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 28%),
     linear-gradient(145deg, #241f1c 0%, #161311 100%);
@@ -110,6 +112,10 @@ img {
     0 18px 40px rgba(0, 0, 0, 0.45),
     0 10px 24px rgba(232, 168, 124, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-3d img {
+  transition: transform 0.3s ease;
 }
 
 .card-3d::before {
@@ -122,6 +128,7 @@ img {
 }
 
 .card-3d:hover {
+  transform: translateY(-3px);
   border-color: rgba(232, 168, 124, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -129,16 +136,34 @@ img {
     0 14px 30px rgba(232, 168, 124, 0.18);
 }
 
+.card-3d:hover img {
+  transform: scale(1.04);
+}
+
 .btn-3d {
+  cursor: pointer;
   background: linear-gradient(180deg, #f4d0a8 0%, #e8a87c 48%, #d4895a 100%);
   color: #0c0a09;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 10px 22px rgba(232, 168, 124, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .btn-3d:hover {
+  transform: translateY(-2px);
   background: linear-gradient(180deg, #f8e1c4 0%, #e8a87c 55%, #c57a4e 100%);
+}
+
+.icon-live {
+  cursor: pointer;
+  display: inline-flex;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-live:hover {
+  transform: translateY(-2px);
+  color: #e8a87c;
 }
 
 .grade-3d {
@@ -154,11 +179,22 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blob {
+  .blob,
+  .accent-line {
     animation: none;
   }
 
-  .card-3d {
+  .card-3d,
+  .btn-3d,
+  .icon-live,
+  .card-3d img {
     transition: none;
+  }
+
+  .card-3d:hover,
+  .btn-3d:hover,
+  .icon-live:hover,
+  .card-3d:hover img {
+    transform: none;
   }
 }

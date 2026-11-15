@@ -94,7 +94,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => handleMenuItemClick(item.id)}
-                className={`rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
+                className={`cursor-pointer rounded-full px-3.5 py-1.5 transition-colors duration-200 ${
                   activeSection === item.id
                     ? "btn-3d"
                     : "text-mist hover:text-foam hover:bg-white/5"
@@ -111,7 +111,7 @@ const Navbar = () => {
             href="https://github.com/anuragkashyap302"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full p-2 text-mist hover:text-copper hover:bg-white/5 transition-colors"
+            className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
             aria-label="GitHub"
           >
             <FaGithub size={16} />
@@ -120,7 +120,7 @@ const Navbar = () => {
             href="https://www.linkedin.com/in/anurag-kumar-5b1132338/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full p-2 text-mist hover:text-copper hover:bg-white/5 transition-colors"
+            className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
             aria-label="LinkedIn"
           >
             <FaLinkedin size={16} />
@@ -129,7 +129,7 @@ const Navbar = () => {
             href="https://leetcode.com/u/anuragkashyap302/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full p-2 text-mist hover:text-copper hover:bg-white/5 transition-colors"
+            className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
             aria-label="LeetCode"
           >
             <FaCode size={16} />

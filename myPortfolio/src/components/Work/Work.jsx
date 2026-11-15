@@ -23,7 +23,7 @@ const Work = () => {
             type="button"
             key={project.id}
             onClick={() => setSelectedProject(project)}
-            className="card-3d text-left rounded-2xl overflow-hidden"
+            className="card-3d cursor-pointer text-left rounded-2xl overflow-hidden"
           >
             <div className="relative aspect-[16/9] overflow-hidden">
               <img

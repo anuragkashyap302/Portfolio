@@ -13,7 +13,6 @@ const App = () => {
     <div className="bg-ink overflow-x-hidden relative min-h-screen">
       <div className="blob blob-one" />
       <div className="blob blob-two" />
-      <div className="blob blob-three" />
 
       <div className="relative z-10 pt-24">
         <Navbar />

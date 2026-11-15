@@ -53,7 +53,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.label}
-              className="text-xl text-mist hover:text-copper transition-colors"
+              className="icon-live text-xl text-mist"
             >
               {item.icon}
             </a>
