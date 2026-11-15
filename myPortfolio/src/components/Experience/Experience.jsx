@@ -11,7 +11,7 @@ const Experience = () => {
         <h2 className="title-3d text-3xl sm:text-4xl font-bold">Experience</h2>
         <div className="accent-line" />
         <p className="text-mist mt-4 text-sm sm:text-base">
-          Leadership work, production systems, and hands-on engineering
+          Internships and production systems I have worked on
         </p>
       </div>
 

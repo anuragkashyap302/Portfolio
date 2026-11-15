@@ -102,6 +102,15 @@ export const SkillsInfo = [
   export const experiences = [
     {
     id: 0,
+    role: "Full Stack Developer Intern",
+    company: "GoPratle",
+    date: "Oct 2026 – Present",
+    location: "Remote",
+    desc: "Reduced redundant database queries by adding client-side debouncing to search and autocomplete, and prevented MongoDB memory exhaustion by enforcing server-side query limits and pagination on discovery and event APIs. Built a referral and partner attribution system that rewards professionals only after a referee’s first completed booking, and tracks partner roster commissions in a dedicated ledger without adding a new user role. Eliminated duplicate event records using ref-based locking in the multi-step event creation flow, and added role-state sanitization across Planner, Performer, and Crew registration forms to prevent inconsistent data.",
+    skills: ["MongoDB", "Node.js", "React", "REST APIs", "Full Stack"],
+  },
+  {
+    id: 1,
     role: "Team Lead",
     company: "Hostel Management System for IIIT Sricity",
     date: "2025 – Present",
@@ -109,17 +118,6 @@ export const SkillsInfo = [
     desc: "Developed a production-ready MERN-based hostel complaint system used by 1500+ students. Implemented role-based access control for caretakers, wardens, and chief wardens. Designed and optimized RESTful APIs.",
     skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Collaboration"],
   },
-  {
-    id: 1,
-    role: "Team Lead (Academic Project)",
-    company: "Smart Water Distribution System",
-    date: "Aug 2024 – Dec 2024",
-    location: "IIIT, Sricity",
-    desc: "Led a team to build a Smart Water Distribution system using IoT devices. Coordinated hardware integration and real-time data management using Firebase.",
-    skills: ["IoT", "Firebase", "Teamwork", "Hardware Integration"],
-  },
- 
-  
 ];
   
  export const education = [
