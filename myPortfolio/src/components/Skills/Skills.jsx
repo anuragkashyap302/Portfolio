@@ -1,42 +1,96 @@
 import React from "react";
 import { SkillsInfo } from "../../constants";
+import {
+  SiAxios,
+  SiSocketdotio,
+  SiJsonwebtokens,
+  SiRedis,
+  SiDocker,
+  SiAmazonwebservices,
+  SiRender,
+} from "react-icons/si";
+import {
+  FaDatabase,
+  FaServer,
+  FaShieldAlt,
+  FaFileUpload,
+  FaBolt,
+  FaCogs,
+  FaDesktop,
+  FaNetworkWired,
+  FaSitemap,
+  FaProjectDiagram,
+} from "react-icons/fa";
+import { MdSchedule } from "react-icons/md";
+
+const iconMap = {
+  sql: FaDatabase,
+  axios: SiAxios,
+  api: FaServer,
+  socket: SiSocketdotio,
+  jwt: SiJsonwebtokens,
+  rbac: FaShieldAlt,
+  multer: FaFileUpload,
+  inngest: MdSchedule,
+  redis: SiRedis,
+  oop: FaCogs,
+  dbms: FaDatabase,
+  os: FaDesktop,
+  networks: FaNetworkWired,
+  design: FaSitemap,
+  distributed: FaProjectDiagram,
+  docker: SiDocker,
+  thunder: FaBolt,
+  render: SiRender,
+  aws: SiAmazonwebservices,
+};
+
+const SkillIcon = ({ skill }) => {
+  if (skill.logo) {
+    return (
+      <img
+        src={skill.logo}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="w-5 h-5 object-contain shrink-0"
+      />
+    );
+  }
+
+  const Icon = iconMap[skill.icon];
+  if (!Icon) return null;
+
+  return <Icon className="w-5 h-5 text-copper shrink-0" aria-hidden />;
+};
 
 const Skills = () => (
   <section
     id="skills"
-    className="relative py-16 sm:py-20 px-5 sm:px-[7vw] lg:px-[20vw]"
+    className="relative py-16 sm:py-20 px-5 sm:px-[7vw] lg:px-[12vw]"
   >
     <div className="text-center mb-12">
       <h2 className="title-3d text-3xl sm:text-4xl font-bold">Skills</h2>
       <div className="accent-line" />
       <p className="text-mist mt-4 text-base max-w-2xl mx-auto">
-        A collection of my technical skills and expertise honed through various projects and experiences
+        Languages, frameworks, and tools I use to design and ship production systems.
       </p>
     </div>
 
-    <div className="flex flex-wrap gap-6 justify-between">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
       {SkillsInfo.map((category) => (
-        <div
-          key={category.title}
-          className="card-3d px-5 sm:px-6 py-6 mb-2 w-full lg:w-[48%] rounded-2xl"
-        >
-          <h3 className="text-xl font-semibold text-foam mb-5 text-center">
+        <div key={category.title} className="card-3d px-5 py-6 rounded-2xl h-full">
+          <h3 className="text-base sm:text-lg font-semibold text-foam mb-4 text-center">
             {category.title}
           </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full">
+          <div className="grid grid-cols-2 gap-2.5">
             {category.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex items-center justify-center space-x-2 bg-ink border border-line rounded-lg py-3 px-2 text-center hover:border-copper transition-colors"
+                className="flex items-center gap-2 bg-ink/80 border border-line rounded-lg py-2.5 px-2.5 hover:border-copper transition-colors min-h-[44px]"
               >
-                <img
-                  src={skill.logo}
-                  alt={`${skill.name} logo`}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-6 h-6"
-                />
-                <span className="text-xs sm:text-sm text-foam font-medium">
+                <SkillIcon skill={skill} />
+                <span className="text-xs sm:text-[13px] text-foam font-medium leading-tight">
                   {skill.name}
                 </span>
               </div>
