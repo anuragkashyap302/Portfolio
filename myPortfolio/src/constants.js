@@ -114,18 +114,71 @@ export const experiences = [
     company: "GoPratle",
     date: "Oct 2026 – Present",
     location: "Remote",
-    desc: "Reduced redundant database queries by adding client-side debouncing to search and autocomplete, and prevented MongoDB memory exhaustion by enforcing server-side query limits and pagination on discovery and event APIs. Built a referral and partner attribution system that rewards professionals only after a referee’s first completed booking, and tracks partner roster commissions in a dedicated ledger without adding a new user role. Eliminated duplicate event records using ref-based locking in the multi-step event creation flow, and added role-state sanitization across Planner, Performer, and Crew registration forms to prevent inconsistent data.",
-    skills: ["MongoDB", "Node.js", "React", "REST APIs", "Full Stack"],
+    summary:
+      "Building core marketplace, AI onboarding, and payment reliability systems in Node.js, MongoDB, and React for an event-talent platform.",
+    highlights: [
+      {
+        label: "P2P Referral & Escrow Engine",
+        detail:
+          "Designed a 20% platform-fee referral and commission engine with a 48-hour escrow state machine in Node.js & MongoDB, ensuring idempotent payouts and refund reconciliation.",
+      },
+      {
+        label: "AI Resume Parser",
+        detail:
+          "Built a Gemini Flash parser with a strict JSON schema to map PDF profiles to platform taxonomy and auto-fill the 4-step registration wizard, with 5MB PDF validation and rate limiting.",
+      },
+      {
+        label: "P0 Security Remediation",
+        detail:
+          "Hardened authentication and messaging by securing WebSocket handshakes against IDOR and eliminating credential leaks in browser logs (OWASP A09).",
+      },
+      {
+        label: "Query Optimization & Webhooks",
+        detail:
+          "Cut database queries by 75% per session using 300ms debouncing and paginated limits; verified Cashfree/Razorpay webhooks with HMAC-SHA256 and an AWS SQS notification consumer.",
+      },
+    ],
+    skills: [
+      "Node.js",
+      "MongoDB",
+      "React",
+      "Gemini Flash",
+      "WebSockets",
+      "AWS SQS",
+      "Cashfree / Razorpay",
+    ],
   },
   {
     id: 1,
     img: sricityLogo,
-    role: "Team Lead",
-    company: "Hostel Management System for IIIT Sricity",
-    date: "2025 – Present",
-    location: "Remote",
-    desc: "Developed a production-ready MERN-based hostel complaint system used by 1500+ students. Implemented role-based access control for caretakers, wardens, and chief wardens. Designed and optimized RESTful APIs.",
-    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Collaboration"],
+    role: "Team Lead / Backend Developer",
+    company: "Hostel Complaint Management System — IIIT Sricity",
+    date: "Jan 2026 – Present",
+    location: "IIIT Sricity",
+    summary:
+      "Led a team of 3 to replace paper-based hostel issue tracking with a production MERN platform serving 1,500+ students.",
+    highlights: [
+      {
+        label: "APIs & 7-Role Access Control",
+        detail:
+          "Architected 35+ RESTful APIs for auth and complaint tracking with 7-role RBAC (students, caretakers, wardens, chief wardens) and Cloudinary media uploads.",
+      },
+      {
+        label: "Escalation & Bulk Import",
+        detail:
+          "Implemented 6 complaint categories, 4 priority levels, auto-escalation, email alerts, staff analytics, and a Multer/XLSX bulk-import pipeline with row-level validation and duplicate checks for 500+ student records.",
+      },
+    ],
+    skills: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "React",
+      "RBAC",
+      "Multer",
+      "Cloudinary",
+      "Nodemailer",
+    ],
   },
 ];
 
@@ -161,60 +214,204 @@ export const projects = [
   {
     id: 0,
     title: "BarberQ",
+    subtitle: "Barber Booking & Payments Platform",
     description:
-      "A MERN barber booking platform for discovering barbers by city, ratings, reviews, pricing, and availability. Includes real-time booking, secure payments, and an admin dashboard with email notifications for barbers, services, bookings, and analytics.",
+      "Multi-role barber booking platform with real-time Socket.IO chat, live queue-position tracking, concurrency-safe slot locking, Stripe Checkout, Redis caching, and Docker Compose setup.",
+    highlights: [
+      {
+        label: "3-Role Architecture & Real-Time Queue",
+        detail:
+          "Built dedicated flows for customers (discover, book, pay), barbers (accept bookings and chat via Socket.IO), and admins (services, barbers, analytics), plus a live queue-position tracker.",
+      },
+      {
+        label: "Concurrency & Stripe Payments",
+        detail:
+          "Prevented double-booking with slot-locking logic and engineered 15+ JWT-authenticated REST APIs alongside Stripe Checkout with server-side verification and Nodemailer confirmation emails.",
+      },
+      {
+        label: "Caching, Indexing & Docker",
+        detail:
+          "Accelerated read-heavy endpoints with Redis (ioredis) caching and MongoDB compound indexes, and containerized client, admin, and server services with Docker Compose.",
+      },
+    ],
     image: barberqLogo,
-    tags: ["React JS", "Node.js", "MongoDB", "JWT", "Express.js", "Full Stack"],
+    tags: [
+      "React 19",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Redis",
+      "Socket.IO",
+      "Stripe",
+      "JWT",
+      "Docker",
+      "Cloudinary",
+    ],
     github: "https://github.com/anuragkashyap302/BarberQ",
     webapp: "https://barber-q-lemon.vercel.app/",
   },
   {
     id: 1,
-    title: "Sutra AI - AI SaaS Platform",
+    title: "Sutra AI",
+    subtitle: "AI SaaS & Document Search Platform",
     description:
-      "An AI-powered SaaS platform for creators to generate articles, blogs, and images, as well as remove backgrounds and objects. Multiple AI tools sit behind a modern React UI and a production backend.",
+      "Full-stack AI SaaS platform featuring 6+ generative tools, an HTML5 Canvas image editor, atomic credit enforcement, and a sub-50ms PostgreSQL pgvector hybrid RAG search engine.",
+    highlights: [
+      {
+        label: "6+ Generative AI Tools",
+        detail:
+          "Delivered article writing, image generation, background removal, and ATS resume review workflows powered by Gemini API, ClipDrop, and Cloudinary.",
+      },
+      {
+        label: "HTML5 Canvas Editor & Credit Safety",
+        detail:
+          "Created an HTML5 Canvas editor for object removal and AI-based replacement on high-res images, enforcing credit limits across 7+ protected routes via Clerk and atomic DB updates.",
+      },
+      {
+        label: "Hybrid RAG Search (<50ms)",
+        detail:
+          "Architected a hybrid RAG engine combining vector and keyword search in PostgreSQL (pgvector) with rank fusion, achieving sub-50ms retrieval and source citations from uploaded PDFs.",
+      },
+    ],
     image: aisaasLogo,
-    tags: ["NextJS", "PostgreSQL", "PgVector", "Google-Gemini", "Clip-Drop", "ImageKit", "SaaS"],
+    tags: [
+      "Next.js 15",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL (pgvector)",
+      "Gemini API",
+      "Clerk",
+      "HTML5 Canvas",
+      "Cloudinary",
+    ],
     github: "https://github.com/anuragkashyap302/QuickAI",
     webapp: "https://quick-ai-client-delta.vercel.app/",
   },
   {
     id: 2,
-    title: "DIGITAL HEROES-A Golf Performance and Charity Draw Platform",
-    description:
-      "A golf performance and charity draw platform that allows users to track their golf performance, participate in charity draws, and win prizes.",
-    image: digitalheroesLogo,
-    tags: ["React JS", "Node.js", "Supabase", "Postgres", "Tailwind CSS", "Stripe"],
-    github: "https://github.com/anuragkashyap302/Digital-Heroes",
-    webapp: "https://digital-heroes-anurag.vercel.app/",
-  },
-  {
-    id: 3,
     title: "OrbitX",
+    subtitle: "Real-Time Social Media Platform",
     description:
-      "A full-stack social media platform with secure authentication, profile management, and a scalable client-server architecture. Includes real-time messaging, posts, stories, follow/unfollow, friend requests, user search, and personalized news feeds, plus optimized media storage and background job processing.",
+      "Full-stack social platform with Clerk auth, Redux Toolkit state management, real-time messaging, stories, personalized feeds, and Inngest background job processing.",
+    highlights: [
+      {
+        label: "Social Graph & Messaging",
+        detail:
+          "Built posts, stories, follow/unfollow, friend requests, user search, personalized feeds, and real-time messaging on a React 19 + Redux Toolkit frontend.",
+      },
+      {
+        label: "Background Jobs & Media Pipeline",
+        detail:
+          "Integrated Inngest for asynchronous background workflows, ImageKit for optimized media delivery, and Zod + Helmet + rate limiting on Express 5 APIs.",
+      },
+    ],
     image: pingupLogo,
-    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Clerk", "Inngest", "ImageKit"],
+    tags: [
+      "React 19",
+      "Redux Toolkit",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Clerk",
+      "Inngest",
+      "ImageKit",
+    ],
     github: "https://github.com/anuragkashyap302/PingUp",
     webapp: "https://pingit-up.vercel.app/",
   },
   {
-    id: 4,
-    title: "QuickStay – Hotel Booking Website",
+    id: 3,
+    title: "Digital Heroes",
+    subtitle: "Golf Performance & Charity Draw Platform",
     description:
-      "A full-stack platform that allows users to register hotels and book rooms seamlessly. Features include hotel registration, room booking, and a fully responsive interface built with the MERN stack.",
+      "Full-stack golf performance tracking and charity draw platform backed by Supabase PostgreSQL, Express security middleware, Stripe payments, and Framer Motion UI.",
+    highlights: [
+      {
+        label: "Performance & Draw Mechanics",
+        detail:
+          "Built interactive score tracking and charity draw workflows with Framer Motion animations and Supabase authentication and storage.",
+      },
+      {
+        label: "Secure Payments & APIs",
+        detail:
+          "Implemented Express REST APIs with JWT verification, Helmet, rate limiting, and Stripe payment processing.",
+      },
+    ],
+    image: digitalheroesLogo,
+    tags: [
+      "React 18",
+      "Node.js",
+      "Express.js",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    github: "https://github.com/anuragkashyap302/Digital-Heroes",
+    webapp: "https://digital-heroes-anurag.vercel.app/",
+  },
+  {
+    id: 4,
+    title: "QuickStay",
+    subtitle: "Hotel Booking & Property Platform",
+    description:
+      "Full-stack hotel listing and room booking platform with Clerk authentication, Svix webhook sync, Stripe payments, Cloudinary uploads, and automated booking emails.",
+    highlights: [
+      {
+        label: "Hotel & Room Management",
+        detail:
+          "Enabled property owners to register hotels, upload room media via Multer & Cloudinary, and manage availability from a responsive dashboard.",
+      },
+      {
+        label: "Auth Webhooks & Checkout",
+        detail:
+          "Integrated Clerk with Svix webhook verification, Stripe Checkout for room reservations, and Nodemailer for booking confirmations.",
+      },
+    ],
     image: quickstayLogo,
-    tags: ["MongoDB", "Express.js", "React", "Node.js", "Full Stack"],
+    tags: [
+      "React 19",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Clerk",
+      "Stripe",
+      "Cloudinary",
+      "Svix",
+    ],
     github: "https://github.com/anuragkashyap302/HOTEL-BOOKING",
     webapp: "https://quickstay-dusky-kappa.vercel.app/",
   },
   {
     id: 5,
     title: "MediCare",
+    subtitle: "Hospital Management & Appointment System",
     description:
-      "A full-stack hospital management system for patients, doctors, staff, and admins with role-based access. Covers appointment scheduling, healthcare service booking, doctor and department management, and patient records through REST APIs and responsive dashboards.",
+      "Multi-role healthcare platform for patients, doctors, and admins featuring appointment scheduling, separate admin/patient portals, Stripe payments, and Cloudinary records.",
+    highlights: [
+      {
+        label: "Multi-Portal Role Access",
+        detail:
+          "Built separate patient and admin React 19 interfaces with Clerk and JWT role-based access for doctors, staff, and administrators.",
+      },
+      {
+        label: "Appointments & Payments",
+        detail:
+          "Implemented department and doctor management, slot scheduling, Stripe payment integration, and Cloudinary media storage.",
+      },
+    ],
     image: hospitalmanagementLogo,
-    tags: ["React JS", "Node.js", "MongoDB", "JWT", "Express.js", "Full Stack"],
+    tags: [
+      "React 19",
+      "Node.js",
+      "Express 5",
+      "MongoDB",
+      "Clerk",
+      "JWT",
+      "Stripe",
+      "Cloudinary",
+    ],
     github: "https://github.com/anuragkashyap302/MediCare",
     webapp: "https://medicare-frontend-8miz.onrender.com/",
   },

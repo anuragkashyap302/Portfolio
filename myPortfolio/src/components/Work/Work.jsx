@@ -36,12 +36,17 @@ const Work = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
             </div>
             <div className="relative p-5">
-              <h3 className="text-lg sm:text-xl font-semibold text-foam mb-2">{project.title}</h3>
+              <h3 className="text-lg sm:text-xl font-semibold text-foam">{project.title}</h3>
+              {project.subtitle && (
+                <p className="text-copper text-xs font-medium mt-0.5 mb-2.5">
+                  {project.subtitle}
+                </p>
+              )}
               <p className="text-mist mb-4 line-clamp-3 text-sm leading-relaxed">
                 {project.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
+              <div className="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 5).map((tag) => (
                   <span
                     key={tag}
                     className="bg-ink/70 text-copper text-[11px] sm:text-xs font-medium rounded-full px-2.5 py-1 border border-copper/20"
@@ -49,6 +54,11 @@ const Work = () => {
                     {tag}
                   </span>
                 ))}
+                {project.tags.length > 5 && (
+                  <span className="bg-ink/70 text-mist text-[11px] sm:text-xs font-medium rounded-full px-2.5 py-1 border border-line">
+                    +{project.tags.length - 5}
+                  </span>
+                )}
               </div>
             </div>
           </button>
@@ -82,12 +92,34 @@ const Work = () => {
                 />
               </div>
               <div className="lg:w-1/2 p-5 sm:p-8 flex flex-col justify-center">
-                <h3 className="text-2xl font-bold text-foam mb-3">
+                <h3 className="text-2xl font-bold text-foam">
                   {selectedProject.title}
                 </h3>
-                <p className="text-mist mb-5 text-sm leading-relaxed">
+                {selectedProject.subtitle && (
+                  <p className="text-copper text-sm font-medium mt-1 mb-3">
+                    {selectedProject.subtitle}
+                  </p>
+                )}
+                <p className="text-mist mb-4 text-sm leading-relaxed">
                   {selectedProject.description}
                 </p>
+                {selectedProject.highlights && (
+                  <div className="mb-5 grid gap-2.5">
+                    {selectedProject.highlights.map((item) => (
+                      <div
+                        key={item.label}
+                        className="bg-ink/60 border-l-2 border-copper/75 rounded-r-xl px-3.5 py-2.5"
+                      >
+                        <span className="text-foam font-semibold text-xs sm:text-sm">
+                          {item.label}:{" "}
+                        </span>
+                        <span className="text-mist text-xs sm:text-sm leading-relaxed">
+                          {item.detail}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {selectedProject.tags.map((tag) => (
                     <span

@@ -68,8 +68,26 @@ const Experience = () => {
                 </div>
 
                 <p className="mt-4 text-mist leading-relaxed text-sm sm:text-base text-center sm:text-left">
-                  {experience.desc}
+                  {experience.summary}
                 </p>
+
+                {experience.highlights && (
+                  <div className="mt-4 grid gap-2.5">
+                    {experience.highlights.map((item) => (
+                      <div
+                        key={item.label}
+                        className="bg-ink/55 border-l-2 border-copper/75 rounded-r-xl px-3.5 py-2.5 text-left"
+                      >
+                        <span className="text-foam font-semibold text-xs sm:text-sm">
+                          {item.label}:{" "}
+                        </span>
+                        <span className="text-mist text-xs sm:text-sm leading-relaxed">
+                          {item.detail}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {experience.skills && (
                   <ul className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">

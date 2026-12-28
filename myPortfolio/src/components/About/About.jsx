@@ -22,10 +22,11 @@ const About = () => {
                   2000,
                   "Web Developer",
                   2000,
-                  "UI/UX Designer",
+                  "Backend Developer",
                   2000,
                   "Problem Solver",
                   2000,
+                  ""
                 ]}
                 speed={50}
                 repeat={Infinity}
