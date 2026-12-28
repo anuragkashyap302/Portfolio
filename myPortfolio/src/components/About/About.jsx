@@ -39,7 +39,7 @@ const About = () => {
             application security, with practical exposure to real-time systems, concurrency control, payments, and AI applications.
           </p>
           <a
-            href="https://drive.google.com/file/d/1MmRamvtHlUFtIQhyRvmcd2LSObT2PXoN/view?usp=sharing"
+            href="https://drive.google.com/file/d/1PFulNLdDotLcftsL6gBOx_V5VugUPVxI/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-3d inline-block mt-8 py-3 px-7 rounded-full text-sm font-semibold tracking-wide"
