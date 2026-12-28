@@ -165,6 +165,35 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+          <div className="md:hidden flex items-center justify-center gap-4 border-t border-white/10 px-4 py-3 bg-ink/40">
+            <a
+              href="https://github.com/anuragkashyap302"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
+              aria-label="GitHub"
+            >
+              <FaGithub size={18} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/anurag-kumar-5b1132338/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin size={18} />
+            </a>
+            <a
+              href="https://leetcode.com/u/anuragkashyap302/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="icon-live rounded-full p-2 text-mist hover:bg-white/5"
+              aria-label="LeetCode"
+            >
+              <FaCode size={18} />
+            </a>
+          </div>
         </div>
       )}
     </nav>

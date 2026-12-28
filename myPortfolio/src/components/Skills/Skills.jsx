@@ -87,10 +87,10 @@ const Skills = () => (
             {category.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex items-center gap-2 bg-ink/80 border border-line rounded-lg py-2.5 px-2.5 hover:border-copper transition-colors min-h-[44px]"
+                className="flex items-center gap-2 bg-ink/80 border border-line rounded-lg py-2.5 px-2.5 hover:border-copper transition-colors min-h-[44px] min-w-0"
               >
                 <SkillIcon skill={skill} />
-                <span className="text-xs sm:text-[13px] text-foam font-medium leading-tight">
+                <span className="text-xs sm:text-[13px] text-foam font-medium leading-tight break-words min-w-0">
                   {skill.name}
                 </span>
               </div>

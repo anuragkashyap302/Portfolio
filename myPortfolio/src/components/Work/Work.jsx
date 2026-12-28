@@ -1,8 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { projects } from "../../constants";
 
 const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <section
@@ -71,7 +85,7 @@ const Work = () => {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="card-3d rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto relative p-5 sm:p-7"
+            className="card-3d rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto relative px-5 pb-6 pt-14 sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <button
