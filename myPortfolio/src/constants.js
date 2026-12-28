@@ -26,10 +26,10 @@ import iiitsLogo from './assets/education_logo/iiitsLogo.jpg';
 import nhsLogo from './assets/education_logo/bsa_logo.png';
 import rvmLogo from './assets/education_logo/vps_logo.png';
 
-import quickstayLogo from './assets/work_logo/project4.png';
+import quickstayLogo from './assets/work_logo/quickstay.jpg';
 import aisaasLogo from './assets/work_logo/project2.png';
 import barberqLogo from './assets/work_logo/project1.png';
-import pingupLogo from './assets/work_logo/project3.png';
+import pingupLogo from './assets/work_logo/orbitx.jpg';
 import hospitalmanagementLogo from './assets/work_logo/project5.png';
 import digitalheroesLogo from './assets/work_logo/project6.png';
 

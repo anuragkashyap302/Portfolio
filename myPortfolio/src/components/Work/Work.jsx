@@ -67,32 +67,70 @@ const Work = () => {
 
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/85 p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/85 backdrop-blur-sm p-0 sm:p-4"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="card-3d rounded-t-2xl sm:rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto relative"
+            className="card-3d rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[92vh] overflow-y-auto relative p-5 sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedProject(null)}
-              className="absolute top-3 right-3 z-10 text-foam hover:text-copper bg-ink/80 rounded-full w-10 h-10 flex items-center justify-center text-2xl"
+              className="absolute top-3.5 right-3.5 z-10 text-foam hover:text-copper bg-ink/90 border border-line/70 rounded-full w-9 h-9 flex items-center justify-center text-xl transition-colors"
               aria-label="Close"
             >
               &times;
             </button>
 
-            <div className="flex flex-col lg:flex-row">
-              <div className="w-full lg:w-1/2 bg-ink">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full h-48 sm:h-64 lg:h-full object-cover object-top"
-                />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-ink border border-line/70 shadow-lg">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-mist font-semibold mb-2">
+                    Tech Stack
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="bg-ink text-copper text-xs font-medium rounded-full px-2.5 py-1 border border-copper/20"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="hidden lg:flex gap-3 mt-auto pt-2">
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 bg-ink border border-line hover:border-copper text-foam px-4 py-2.5 rounded-xl text-center text-sm font-medium transition-colors"
+                  >
+                    View Code
+                  </a>
+                  <a
+                    href={selectedProject.webapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-3d flex-1 px-4 py-2.5 rounded-xl text-center text-sm font-semibold"
+                  >
+                    View Live
+                  </a>
+                </div>
               </div>
-              <div className="lg:w-1/2 p-5 sm:p-8 flex flex-col justify-center">
-                <h3 className="text-2xl font-bold text-foam">
+
+              <div className="lg:col-span-7 flex flex-col justify-center pr-0 lg:pr-4">
+                <h3 className="text-2xl sm:text-3xl font-bold text-foam">
                   {selectedProject.title}
                 </h3>
                 {selectedProject.subtitle && (
@@ -103,8 +141,9 @@ const Work = () => {
                 <p className="text-mist mb-4 text-sm leading-relaxed">
                   {selectedProject.description}
                 </p>
+
                 {selectedProject.highlights && (
-                  <div className="mb-5 grid gap-2.5">
+                  <div className="grid gap-2.5">
                     {selectedProject.highlights.map((item) => (
                       <div
                         key={item.label}
@@ -120,22 +159,13 @@ const Work = () => {
                     ))}
                   </div>
                 )}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {selectedProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-ink text-copper text-xs font-medium rounded-full px-2.5 py-1 border border-copper/20"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3">
+
+                <div className="flex lg:hidden flex-col sm:flex-row gap-3 mt-6">
                   <a
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 bg-ink border border-line hover:border-copper text-foam px-4 py-3 rounded-xl text-center font-medium transition-colors"
+                    className="flex-1 bg-ink border border-line hover:border-copper text-foam px-4 py-3 rounded-xl text-center text-sm font-medium transition-colors"
                   >
                     View Code
                   </a>
@@ -143,7 +173,7 @@ const Work = () => {
                     href={selectedProject.webapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-3d flex-1 px-4 py-3 rounded-xl text-center font-semibold"
+                    className="btn-3d flex-1 px-4 py-3 rounded-xl text-center text-sm font-semibold"
                   >
                     View Live
                   </a>
